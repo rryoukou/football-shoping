@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking - Football Shopping</title>
+    <link rel="icon" href="title website.jpg"image/jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f9ff;
+            color: #333;
+        }
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        header h1 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+        main {
+            padding: 20px;
+            text-align: center;
+        }
+        .tracking-info {
+            background: white;
+            padding: 25px;
+            margin: auto;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .tracking-info h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+        .tracking-info p {
+            font-size: 1rem;
+            margin: 8px 0;
+        }
+        .status {
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        .btn {
+            margin-top: 20px;
+            background-color: #1e3a8a;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #335caa;
+        }
+        footer {
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        footer p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .tracking-info {
+                padding: 15px;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fas fa-truck"></i> Order Tracking</h1>
+    </header>
+
+    <main>
+        <div class="tracking-info" id="trackingInfo">
+            <!-- Order tracking information will be displayed here -->
+        </div>
+        <button class="btn" onclick="goToHome()"><i class="fas fa-home"></i> Back to Home</button>
+    </main>
+    
+
+    <footer>
+        <p>&copy; 2024 Football Shopping. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const trackingStatuses = ["Order Received", "Processing", "Shipped", "Out for Delivery", "Delivered"];
+        const randomStatus = trackingStatuses[Math.floor(Math.random() * trackingStatuses.length)];
+        const orderDetails = JSON.parse(localStorage.getItem('orderDetails'));
+
+        const statusColors = {
+            "Order Received": "#ffa500",
+            "Processing": "#ffcc00",
+            "Shipped": "#1e90ff",
+            "Out for Delivery": "#ff6347",
+            "Delivered": "#28a745"
+        };
+
+        if (orderDetails) {
+            document.getElementById('trackingInfo').innerHTML = `
+                <h2>Tracking Details</h2>
+                <p><strong>Name:</strong> ${orderDetails.name}</p>
+                <p><strong>Address:</strong> ${orderDetails.address}</p>
+                <p><strong>Shipping Method:</strong> ${orderDetails.shipping}</p>
+                <p><strong>Payment Method:</strong> ${orderDetails.payment}</p>
+                <p class="status" style="background-color: ${statusColors[randomStatus]}; color: white;">${randomStatus}</p>
+            `;
+        } else {
+            document.getElementById('trackingInfo').innerHTML = '<p>No order found. Please complete your checkout first!</p>';
+        }
+
+        // Function to navigate back to the home page
+        function goToHome() {
+            window.location.href = 'football_shopping.html';
+        }
+    </script>
+
+</body>
+</html>

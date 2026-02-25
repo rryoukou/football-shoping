@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Shopping</title>
+    <link rel="stylesheet" href="football_shopping.css">
+    <link rel="icon" href="title website.jpg"image/jpeg">
+</head>
+<body>
+    <header>
+        <h1>Football Shopping</h1>
+        <nav>
+            <a href="halaman utama.html">Home</a>
+            <a href="toko_saya.html">Toko Saya</a>
+            <a href="keranjang_football_shopping.html">Cart</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search for products..." oninput="filterProducts()">
+        </div>
+
+        <div class="product-container" id="productContainer">
+            <!-- Produk akan dimuat melalui JavaScript -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Football Shopping</p>
+    </footer>
+
+    <script>
+        // Daftar produk utama
+        const defaultProducts = [
+            { name: "Nike Mercurial", price: 150, image: "nike mercurial.jpg", description: "Sepatu bola berkualitas tinggi untuk performa maksimal." },
+            { name: "Adidas Predator", price: 130, image: "adidas predator.jpg", description: "Cocok untuk kontrol bola yang sempurna di setiap pertandingan." },
+            { name: "Puma Future Z", price: 120, image: "puma future z.jpg", description: "Desain modern dan teknologi terbaru untuk kenyamanan optimal." },
+            { name: "Ortuseight", price: 110, image: "ortuseight.jpg", description: "Pilihan tepat untuk gaya bermain cepat dan agresif." },
+        ];
+
+        // Menampilkan semua produk (default + user products)
+        function displayProducts() {
+            const userProducts = JSON.parse(localStorage.getItem('myProducts')) || [];
+            const allProducts = defaultProducts.concat(userProducts);
+
+            const productContainer = document.getElementById('productContainer');
+            productContainer.innerHTML = '';
+
+            allProducts.forEach(product => {
+                const productCard = `
+                    <div class="product-card" data-name="${product.name}">
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p>$${product.price}</p>
+                        <a href="detail_produk.html?name=${encodeURIComponent(product.name)}" class="btn">View Details</a>
+                        <button class="btn" onclick="addToCart('${product.name}', ${product.price})">Add to Cart</button>
+                    </div>
+                `;
+                productContainer.innerHTML += productCard;
+            });
+        }
+
+        // Filter produk berdasarkan pencarian
+        function filterProducts() {
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            const products = document.querySelectorAll('.product-card');
+            products.forEach(product => {
+                const productName = product.getAttribute('data-name').toLowerCase();
+                product.style.display = productName.includes(searchInput) ? 'block' : 'none';
+            });
+        }
+
+        // Menambahkan produk ke keranjang
+        function addToCart(product, price) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push({ product, price });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(product + " has been added to your cart.");
+        }
+
+        // Tampilkan produk saat halaman dimuat
+        window.onload = function () {
+            displayProducts();
+        };
+    </script>
+</body>
+</html>

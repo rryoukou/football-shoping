@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Kurir</title>
+  <link rel="stylesheet" href="football-kurir.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="title website.jpg" alt="Logo" class="logo-img">
+      <span>Football Kurir</span>
+    </div>
+  </header>
+  
+  <main>
+    <section class="dashboard">
+      <h1>Dashboard Kurir</h1>
+      <div class="notification">
+        <p>🛎️ <strong>Pesanan baru tersedia!</strong> Silakan cek pesanan baru di bawah.</p>
+      </div>
+      
+      <!-- Formulir Input Pesanan Baru -->
+      <div class="add-order-form">
+        <h2>Tambah Pesanan Baru</h2>
+        <form id="orderForm">
+          <div class="form-group">
+            <label for="orderId">ID Pesanan:</label>
+            <input type="text" id="orderId" placeholder="Contoh: #127" required>
+          </div>
+          <div class="form-group">
+            <label for="seller">Penjual:</label>
+            <input type="text" id="seller" placeholder="Nama Penjual" required>
+          </div>
+          <div class="form-group">
+            <label for="buyer">Pembeli:</label>
+            <input type="text" id="buyer" placeholder="Nama Pembeli" required>
+          </div>
+          <div class="form-group">
+            <label for="address">Alamat:</label>
+            <input type="text" id="address" placeholder="Alamat Lengkap" required>
+          </div>
+          <button type="submit" class="btn btn-add">Tambah Pesanan</button>
+        </form>
+      </div>
+      
+      <!-- Filter Pesanan -->
+      <div class="filters">
+        <button class="btn-filter" onclick="filterOrders('new')">Pesanan Baru</button>
+        <button class="btn-filter" onclick="filterOrders('in-progress')">Dalam Proses</button>
+        <button class="btn-filter" onclick="filterOrders('completed')">Selesai</button>
+      </div>
+
+      <!-- Daftar Pesanan -->
+      <div class="order-list">
+        <div class="order-card" data-status="new">
+          <h2 class="order-id">Order #123</h2>
+          <div class="order-details">
+            <p><i class="icon">📦</i> <strong>Penjual:</strong> Toko Sepak Bola A</p>
+            <p><i class="icon">👤</i> <strong>Pembeli:</strong> John Doe</p>
+            <p><i class="icon">📍</i> <strong>Alamat:</strong> Jl. Merdeka No. 5</p>
+            <p><i class="icon">🔄</i> <strong>Status:</strong> Baru</p>
+          </div>
+          <div class="order-actions">
+            <button class="btn btn-pickup">Pickup</button>
+            <button class="btn btn-delivered">Terkirim</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Football Kurir | All Rights Reserved</p>
+  </footer>
+  
+  <script src="football-kurir.js"></script>
+</body>
+</html>

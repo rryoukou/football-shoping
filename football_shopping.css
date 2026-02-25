@@ -1,0 +1,245 @@
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f9ff;
+}
+
+/* Header dan Navigation */
+header {
+    background-color: #1e3a8a; /* Warna utama */
+    color: white;
+    padding: 10px 20px;
+    position: fixed; /* Tetap di atas saat menggulir */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    display: flex;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin: 0 15px;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Efek hover lembut */
+    color: #ff9800; /* Warna teks berubah menjadi aksen */
+}
+
+nav a:active {
+    background-color: rgba(255, 255, 255, 0.2); /* Warna lebih tegas saat diklik */
+}
+
+nav a.active {
+    color: #ff9800; /* Warna teks halaman aktif */
+    border-bottom: 2px solid #ff9800; /* Garis bawah aktif */
+}
+
+/* Animasi underline */
+nav a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 2px;
+    background: #ff9800;
+    transition: width 0.3s;
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Search Bar */
+.search-bar {
+    position: relative;
+    text-align: center;
+    margin: 80px 0 20px; /* Beri jarak dengan header tetap */
+}
+
+.search-input {
+    padding: 12px;
+    width: 80%;
+    max-width: 400px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #1e3a8a;
+    box-shadow: 0 0 8px rgba(30, 58, 138, 0.3);
+}
+
+.search-btn {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.search-btn img {
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.search-btn img:hover {
+    opacity: 1;
+}
+
+/* Product Container */
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 20px;
+    padding: 20px;
+    margin-top: 80px;
+}
+
+.product-card {
+    border: 1px solid #ddd;
+    background-color: white;
+    padding: 15px;
+    margin: 10px;
+    text-align: center;
+    width: 200px;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+}
+
+.product-card h3 {
+    margin: 10px 0;
+    color: #1e3a8a;
+}
+
+/* Tombol (Button) */
+.product-card .btn-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* Beri jarak antar tombol */
+    margin-top: 15px;
+}
+
+.product-card .btn {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease, transform 0.2s;
+    text-decoration: none;
+}
+
+.product-card .btn:hover {
+    background-color: #335caa;
+    transform: scale(1.05);
+}
+
+/* Detail Produk */
+.product-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.product-detail img {
+    max-width: 300px;
+    margin-bottom: 20px;
+}
+
+.product-detail h2 {
+    margin: 10px 0;
+    font-size: 24px;
+    color: #1e3a8a;
+}
+
+.product-detail p {
+    margin: 10px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.product-detail .btn {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.product-detail .btn:hover {
+    background-color: #335caa;
+}
+
+/* Footer */
+footer {
+    background-color: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .product-card {
+        width: 90%;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+}

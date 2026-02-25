@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk</title>
+    <link rel="icon" href="title website.jpg"image/jpeg">
+    <link rel="stylesheet" href="football_shopping.css">
+</head>
+<body>
+    <header>
+        <h1>Football Shopping</h1>
+        <nav>
+            <a href="halaman utama.html">Home</a>
+            <a href="toko_saya.html">Toko Saya</a>
+            <a href="keranjang_football_shopping.html">Cart</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="product-detail">
+                <div class="product-image">
+                    <img id="productImage" src="" alt="Product Image">
+                </div>
+                <div class="product-info">
+                    <h2 id="productName">Nama Produk</h2>
+                    <p class="description" id="productDescription">Deskripsi produk akan ditampilkan di sini.</p>
+                    <p class="price" id="productPrice">Harga: $0</p>
+                    <button class="btn" id="addToCartButton">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Football Shopping</p>
+    </footer>
+
+    <script>
+        // Ambil data dari URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productName = urlParams.get('name');
+
+        // Daftar produk untuk pencocokan detail
+        const products = [
+            { name: "Nike Mercurial", price: 150, image: "nike mercurial.jpg", description: "Sepatu bola berkualitas tinggi untuk performa maksimal." },
+            { name: "Adidas Predator", price: 130, image: "adidas predator.jpg", description: "Cocok untuk kontrol bola yang sempurna di setiap pertandingan." },
+            { name: "Puma Future Z", price: 120, image: "puma future z.jpg", description: "Desain modern dan teknologi terbaru untuk kenyamanan optimal." },
+            { name: "Ortuseight", price: 110, image: "ortuseight.jpg", description: "Pilihan tepat untuk gaya bermain cepat dan agresif." },
+        ];
+
+        // Temukan produk berdasarkan nama
+        const product = products.find(p => p.name === productName);
+
+        // Tampilkan detail produk
+        if (product) {
+            document.getElementById('productImage').src = product.image;
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productDescription').textContent = product.description;
+            document.getElementById('productPrice').textContent = "Harga: $" + product.price;
+            
+            // Tambahkan event listener untuk keranjang
+            document.getElementById('addToCartButton').onclick = function () {
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cart.push({ product: product.name, price: product.price });
+                localStorage.setItem('cart', JSON.stringify(cart));
+                alert(product.name + " has been added to your cart.");
+            };
+        } else {
+            document.querySelector('.product-detail').innerHTML = "<p>Produk tidak ditemukan.</p>";
+        }
+    </script>
+</body>
+</html>

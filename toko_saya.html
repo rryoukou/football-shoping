@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Saya</title>
+    <link rel="stylesheet" href="toko_saya.css">
+    <link rel="stylesheet" href="football_shopping.css">
+    <link rel="icon" href="title website.jpg" type="image/jpeg">
+</head>
+<body>
+    <header>
+        <h1>Toko Saya</h1>
+        <nav>
+            <a href="football_shopping.html">Home</a>
+            <a href="toko_saya.html">Toko Saya</a>
+            <a href="keranjang_football_shopping.html">Cart</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section Tambah Produk -->
+        <section class="add-product-section">
+            <h2>Tambah Produk</h2>
+            <form id="addProductForm">
+                <label for="productName">Nama Produk:</label>
+                <input type="text" id="productName" required>
+
+                <label for="productPrice">Harga Produk:</label>
+                <input type="number" id="productPrice" required>
+
+                <label for="productImage">Gambar Produk (URL):</label>
+                <input type="text" id="productImage" required>
+
+                <label for="productCategory">Kategori Produk:</label>
+                <select id="productCategory" required>
+                    <option value="Jersey">Jersey</option>
+                    <option value="Sepatu">Sepatu</option>
+                    <option value="Aksesoris">Aksesoris</option>
+                </select>
+
+                <button type="submit">Tambahkan</button>
+            </form>
+        </section>
+
+        <!-- Section Pencarian Produk -->
+        <section class="search-section">
+            <div class="search-bar">
+                <input type="text" class="search-input" id="searchBar" placeholder="Cari produk...">
+            </div>
+        </section>
+
+        <!-- Section Daftar Produk -->
+        <section class="product-list-section">
+            <h2>Produk Anda</h2>
+            <div id="myProductList"></div>
+            <h3 id="totalPrice"></h3>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Football Shopping</p>
+    </footer>
+
+    <script>
+        // Tambahkan atau edit produk
+        document.getElementById('addProductForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('productName').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const image = document.getElementById('productImage').value;
+            const category = document.getElementById('productCategory').value;
+
+            let myProducts = JSON.parse(localStorage.getItem('myProducts')) || [];
+            const editIndex = this.dataset.editIndex;
+
+            if (editIndex !== undefined) {
+                // Update produk
+                myProducts[editIndex] = { name, price, image, category };
+                delete this.dataset.editIndex;
+            } else {
+                // Tambah produk baru
+                myProducts.push({ name, price, image, category });
+            }
+
+            localStorage.setItem('myProducts', JSON.stringify(myProducts));
+
+            alert("Produk berhasil disimpan!");
+            this.reset();
+            displayMyProducts();
+        });
+
+        // Hapus produk
+        function deleteProduct(index) {
+            let myProducts = JSON.parse(localStorage.getItem('myProducts')) || [];
+            myProducts.splice(index, 1);
+            localStorage.setItem('myProducts', JSON.stringify(myProducts));
+
+            alert("Produk berhasil dihapus!");
+            displayMyProducts();
+        }
+
+        // Edit produk
+        function editProduct(index) {
+            const myProducts = JSON.parse(localStorage.getItem('myProducts')) || [];
+            const product = myProducts[index];
+
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productImage').value = product.image;
+            document.getElementById('productCategory').value = product.category;
+
+            document.getElementById('addProductForm').dataset.editIndex = index;
+        }
+
+        // Tampilkan produk
+        function displayMyProducts(productsToShow = null) {
+            const myProducts = productsToShow || JSON.parse(localStorage.getItem('myProducts')) || [];
+            const productList = document.getElementById('myProductList');
+            productList.innerHTML = '';
+
+            myProducts.forEach((product, index) => {
+                const productCard = `
+                    <div class="product-card">
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p>Kategori: ${product.category}</p>
+                        <p>Harga: $${product.price}</p>
+                        <button class="btn" onclick="editProduct(${index})">Edit</button>
+                        <button class="btn delete-btn" onclick="deleteProduct(${index})">Hapus</button>
+                    </div>
+                `;
+                productList.innerHTML += productCard;
+            });
+
+            calculateTotalPrice(myProducts);
+        }
+
+        // Hitung total harga
+        function calculateTotalPrice(products) {
+            const totalPrice = products.reduce((sum, product) => sum + product.price, 0);
+            document.getElementById('totalPrice').innerText = `Total Harga: $${totalPrice}`;
+        }
+
+        // Cari produk
+        document.getElementById('searchBar').addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            const myProducts = JSON.parse(localStorage.getItem('myProducts')) || [];
+            const filteredProducts = myProducts.filter(product => product.name.toLowerCase().includes(query));
+            displayMyProducts(filteredProducts);
+        });
+
+        // Tampilkan produk saat halaman dimuat
+        window.onload = function () {
+            displayMyProducts();
+        };
+    </script>
+</body>
+</html>

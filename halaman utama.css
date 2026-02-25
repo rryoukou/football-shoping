@@ -1,0 +1,92 @@
+/* Global styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #003366, #1e90ff); /* Gradient background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+    overflow: hidden;
+  }
+  
+  /* Loading container */
+  .loading-container {
+    text-align: center;
+    animation: fadeIn 2s ease-in-out;
+  }
+  
+  /* Loading title */
+  .loading-title {
+    font-size: 36px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    animation: bounceText 2s infinite;
+  }
+  
+  /* Subtitle */
+  .loading-subtitle {
+    font-size: 18px;
+    margin-bottom: 30px;
+    font-style: italic;
+    color: #dcdcdc;
+  }
+  
+  /* Loading bar */
+  .loading-bar {
+    width: 80%;
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 auto 10px auto;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  }
+  
+  .loading-progress {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(to right, #1e90ff, #00bfff);
+    animation: progressBar 3s infinite;
+    border-radius: 10px;
+  }
+  
+  /* Loading info */
+  .loading-info {
+    font-size: 14px;
+    margin-top: 10px;
+    color: #dcdcdc;
+  }
+  
+  /* Animations */
+  @keyframes progressBar {
+    0% {
+      width: 0;
+    }
+    100% {
+      width: 100%;
+    }
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes bounceText {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
